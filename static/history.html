@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrantScraper | Scrape History</title>
+    <meta name="description" content="View scrape history, AI credit usage, and extraction logs for the GrantScraper application.">
+    <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left-group">
+                <div class="logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    GrantScraper
+                </div>
+                <nav class="header-nav">
+                    <a href="/" class="nav-link">Extraction</a>
+                    <a href="/history" class="nav-link active">History</a>
+                </nav>
+            </div>
+            <div class="header-status">
+                <span class="status-dot"></span> System Online
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Scrape History</h1>
+            <p>Track every extraction job — pages scraped, grants found, AI credit consumption, and performance metrics.</p>
+        </div>
+
+        <!-- ── Stats Cards ──────────────────────────────────── -->
+        <section class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-blue">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
+                <div class="stat-body">
+                    <span class="stat-value" id="stat-scrapes">0</span>
+                    <span class="stat-label">Total Scrapes</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-green">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                </div>
+                <div class="stat-body">
+                    <span class="stat-value" id="stat-grants">0</span>
+                    <span class="stat-label">Grants Extracted</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-amber">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div class="stat-body">
+                    <span class="stat-value" id="stat-pages">0</span>
+                    <span class="stat-label">Pages Crawled</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-purple">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4c0 2 2 3 2 6h4c0-3 2-4 2-6a4 4 0 0 0-4-4z"></path><rect x="9" y="18" width="6" height="4" rx="1"></rect><line x1="10" y1="14" x2="14" y2="14"></line></svg>
+                </div>
+                <div class="stat-body">
+                    <span class="stat-value" id="stat-tokens">0</span>
+                    <span class="stat-label">AI Tokens Used</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── History Table ────────────────────────────────── -->
+        <section class="results-section">
+            <div class="section-header">
+                <div class="header-left">
+                    <h2>Extraction Logs</h2>
+                    <span class="badge" id="history-count">0</span>
+                </div>
+                <div class="header-actions">
+                    <button id="refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+                    <button id="clear-btn" class="btn btn-danger btn-sm">Clear All</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="col-site">Source Site</th>
+                            <th class="col-pages-h">Pages</th>
+                            <th class="col-grants-h">Grants</th>
+                            <th class="col-method">Method</th>
+                            <th class="col-ai">AI Credits</th>
+                            <th class="col-dur">Duration</th>
+                            <th class="col-time">Time</th>
+                            <th class="col-actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ── Detail Modal ─────────────────────────────────── -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>AI Usage Details</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/history.js"></script>
+</body>
+</html>

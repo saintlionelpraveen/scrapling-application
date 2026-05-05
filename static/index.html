@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrantScraper | Data Extraction</title>
+    <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left-group">
+                <div class="logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    GrantScraper
+                </div>
+                <nav class="header-nav">
+                    <a href="/" class="nav-link active">Extraction</a>
+                    <a href="/history" class="nav-link">History</a>
+                </nav>
+            </div>
+            <div class="header-status">
+                <span class="status-dot"></span> System Online
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Grant Data Extraction</h1>
+            <p>Enter a URL to extract structured grant data using automated pattern matching and AI fallback engines.</p>
+        </div>
+
+        <section class="card">
+            <form id="scrape-form">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="target-url">Target URL</label>
+                        <input type="url" id="target-url" placeholder="https://example.com/grants" required autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-row form-row-cols">
+                    <div class="input-group">
+                        <label for="page-limit">
+                            Page Depth Limit
+                            <span class="label-hint" id="page-hint"></span>
+                        </label>
+                        <input type="number" id="page-limit" value="1" min="0" max="1000" placeholder="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ai-model">Extraction Engine</label>
+                        <div class="select-wrapper">
+                            <select id="ai-model">
+                                <option value="auto">Auto (Smart Fallback)</option>
+                                <option value="none">Fast Pattern Matching</option>
+                                <option value="groq">Groq Llama 3.3</option>
+                                <option value="gemini">Gemini 2.5 Flash</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="scrape-btn">
+                        <span class="btn-text">Start Extraction</span>
+                        <div class="loader"></div>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="results-section">
+            <div class="section-header">
+                <div class="header-left">
+                    <h2>Extraction Results</h2>
+                    <span class="badge" id="grant-count">0</span>
+                </div>
+                <div class="header-actions">
+                    <button id="refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+                    <button id="clear-btn" class="btn btn-danger btn-sm">Clear All</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="col-org">Organization</th>
+                            <th class="col-amount">Amount</th>
+                            <th class="col-country">Country</th>
+                            <th class="col-date">Deadline</th>
+                            <th class="col-status">Status</th>
+                            <th class="col-actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="grants-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
